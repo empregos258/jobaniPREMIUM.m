@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobani - Empregos Premium em Moçambique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Efeito de Fundo Dinâmico -->
+    <div class="background-effect"></div>
+
+    <!-- Notificação -->
+    <div class="notification" id="job-notification">
+        <i class="fas fa-bell"></i>
+        <div class="notification-content">
+            <h4>Novo Emprego Básico!</h4>
+            <p>Ajudante de Construção - 5,000 MZN - Maputo</p>
+        </div>
+        <span class="notification-close" onclick="closeNotification()">&times;</span>
+    </div>
+
+    <!-- Barra de Navegação Premium -->
+    <nav class="navbar-premium">
+        <div class="nav-container">
+            <div class="logo-container">
+                <h1 class="logo">JOBANI<span>PREMIUM</span></h1>
+            </div>
+            <div class="nav-cta">
+                <button class="btn-premium" onclick="showJobTypes()">
+                    <i class="fas fa-crown"></i> ACESSO VIP
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Seção Inicial -->
+    <section id="home-section" class="section">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-bolt"></i> PLATAFORMA N°1 DE EMPREGOS
+            </div>
+            <h1>Seu <span>Salário dos Sonhos</span> Começa Aqui!</h1>
+            <p class="hero-subtitle">Conectamos você aos melhores empregos em Moçambique com salários a partir de 7,000 MZN</p>
+            
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <i class="fas fa-user-tie"></i>
+                    <div>
+                        <div class="counter" data-target="782">0</div>
+                        <p>Contratações Hoje</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <div>
+                        <div class="counter" data-target="15700">0</div>
+                        <p>Salário Médio</p>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="cta-explosion" onclick="showJobTypes()">
+                VER OPÇÕES DE EMPREGO
+                <div class="explosion"></div>
+            </button>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Profissional feliz">
+            <div class="salary-bubble">
+                <span>+7,000 MZN</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Tipos de Emprego -->
+    <section id="job-types-section" class="section">
+        <h2 class="section-title">ESCOLHA O TIPO DE <span>EMPREGO</span></h2>
+        <p class="section-subtitle">Selecione a categoria que melhor se adapta ao seu perfil</p>
+        
+        <div class="job-types-grid">
+            <!-- Tipo Básico -->
+            <div class="job-type-card basic">
+                <div class="job-type-header">
+                    <h3>EMPREGOS BÁSICOS</h3>
+                    <div class="job-type-price">399 MZN</div>
+                </div>
+                <ul class="job-type-features">
+                    <li><i class="fas fa-check"></i> Trabalhos manuais e serviços gerais</li>
+                    <li><i class="fas fa-check"></i> Salários a partir de 7,000 MZN</li>
+                    <li><i class="fas fa-check"></i> Requisitos mínimos</li>
+                    <li><i class="fas fa-check"></i> Ótimo para primeiro emprego</li>
+                </ul>
+                <button class="job-type-btn" onclick="showJobs('basico')">
+                    VER VAGAS BÁSICAS
+                </button>
+                <div class="popular-tag">MAIS POPULAR</div>
+            </div>
+            
+            <!-- Tipo Formal -->
+            <div class="job-type-card formal">
+                <div class="job-type-header">
+                    <h3>EMPREGOS FORMAIS</h3>
+                    <div class="job-type-price">899 MZN</div>
+                </div>
+                <ul class="job-type-features">
+                    <li><i class="fas fa-check"></i> Vagas em empresas registradas</li>
+                    <li><i class="fas fa-check"></i> Salários a partir de 15,000 MZN</li>
+                    <li><i class="fas fa-check"></i> Benefícios adicionais</li>
+                    <li><i class="fas fa-check"></i> Requer alguma experiência</li>
+                </ul>
+                <button class="job-type-btn" onclick="showJobs('formal')">
+                    VER VAGAS FORMAIS
+                </button>
+            </div>
+            
+            <!-- Tipo Público -->
+            <div class="job-type-card public">
+                <div class="job-type-header">
+                    <h3>EMPREGOS PÚBLICOS</h3>
+                    <div class="job-type-price">599 MZN</div>
+                </div>
+                <ul class="job-type-features">
+                    <li><i class="fas fa-check"></i> Concursos e vagas governamentais</li>
+                    <li><i class="fas fa-check"></i> Salários a partir de 12,000 MZN</li>
+                    <li><i class="fas fa-check"></i> Estabilidade profissional</li>
+                    <li><i class="fas fa-check"></i> Processo seletivo completo</li>
+                </ul>
+                <button class="job-type-btn" onclick="showJobs('publico')">
+                    VER VAGAS PÚBLICAS
+                </button>
+                <div class="vip-tag">MAIS ESTÁVEL</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Vagas -->
+    <section id="jobs-section" class="section">
+        <div class="job-header-section">
+            <button class="back-to-types" onclick="backToJobTypes()">
+                <i class="fas fa-arrow-left"></i> VOLTAR AOS TIPOS
+            </button>
+            <h2 class="section-title" id="jobs-section-title">VAGAS DISPONÍVEIS</h2>
+        </div>
+        
+        <div class="jobs-grid" id="jobs-container">
+            <!-- As vagas serão carregadas dinamicamente aqui -->
+        </div>
+    </section>
+
+    <!-- Seção de Formulário -->
+    <section id="application-section" class="section">
+        <div class="form-container">
+            <button class="back-btn" onclick="backToJobs()">
+                <i class="fas fa-arrow-left"></i> VOLTAR ÀS VAGAS
+            </button>
+            
+            <h2 class="form-title">PREENCHA SEU CURRÍCULO</h2>
+            
+            <div class="selected-job-info" id="selected-job-info">
+                <!-- Informações da vaga selecionada serão exibidas aqui -->
+            </div>
+            
+            <div class="form-group">
+                <label for="fullname">NOME COMPLETO</label>
+                <input type="text" id="fullname" placeholder="Seu nome completo" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">TELEFONE</label>
+                <input type="tel" id="phone" placeholder="Seu número de telefone" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">E-MAIL</label>
+                <input type="email" id="email" placeholder="Seu e-mail" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="province">PROVÍNCIA</label>
+                <select id="province" required>
+                    <option value="">Selecione sua província</option>
+                    <option value="Maputo">Maputo</option>
+                    <option value="Matola">Matola</option>
+                    <option value="Beira">Beira</option>
+                    <option value="Nampula">Nampula</option>
+                    <option value="Gaza">Gaza</option>
+                    <option value="Inhambane">Inhambane</option>
+                    <option value="Sofala">Sofala</option>
+                    <option value="Zambézia">Zambézia</option>
+                    <option value="Tete">Tete</option>
+                    <option value="Manica">Manica</option>
+                    <option value="Cabo Delgado">Cabo Delgado</option>
+                    <option value="Niassa">Niassa</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="experience">EXPERIÊNCIA PROFISSIONAL</label>
+                <textarea id="experience" rows="3" placeholder="Descreva sua experiência profissional"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>FOTO DO BI (FRENTE)</label>
+                <div class="upload-box" id="bi-front-box">
+                    <i class="fas fa-camera"></i>
+                    <p>Clique para enviar</p>
+                    <input type="file" id="bi-front" accept="image/*" hidden>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>FOTO DO BI (VERSO)</label>
+                <div class="upload-box" id="bi-back-box">
+                    <i class="fas fa-camera"></i>
+                    <p>Clique para enviar</p>
+                    <input type="file" id="bi-back" accept="image/*" hidden>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>CURRÍCULO (OPCIONAL)</label>
+                <div class="upload-box" id="cv-box">
+                    <i class="fas fa-file-pdf"></i>
+                    <p>Clique para enviar seu currículo</p>
+                    <input type="file" id="cv" accept=".pdf,.doc,.docx" hidden>
+                </div>
+            </div>
+            
+            <button class="submit-btn" onclick="showPayment()">
+                <i class="fas fa-check-circle"></i> IR PARA PAGAMENTO
+            </button>
+        </div>
+    </section>
+
+    <!-- Seção de Pagamento -->
+    <section id="payment-section" class="section">
+        <div class="payment-container">
+            <button class="back-btn" onclick="backToApplication()">
+                <i class="fas fa-arrow-left"></i> VOLTAR
+            </button>
+            
+            <div class="payment-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            
+            <h2 class="form-title">PAGAMENTO SEGURO</h2>
+            
+            <div class="selected-job-info" id="payment-job-info">
+                <!-- Informações da vaga selecionada serão exibidas aqui -->
+            </div>
+            
+            <div class="payment-methods">
+                <div class="payment-method active" onclick="selectPaymentMethod('mpesa')">
+                    <i class="fas fa-mobile-alt"></i>
+                    <p>M-Pesa</p>
+                </div>
+                <div class="payment-method" onclick="selectPaymentMethod('e-mola')">
+                    <i class="fas fa-wallet"></i>
+                    <p>e-Mola</p>
+                </div>
+                <div class="payment-method" onclick="selectPaymentMethod('visa')">
+                    <i class="fab fa-cc-visa"></i>
+                    <p>Visa</p>
+                </div>
+            </div>
+            
+            <div class="payment-details">
+                <div class="payment-info">
+                    <span>Pacote Selecionado:</span>
+                    <span id="payment-package">Básico</span>
+                </div>
+                <div class="payment-info">
+                    <span>Valor do Pacote:</span>
+                    <span id="payment-amount">399 MZN</span>
+                </div>
+                <div class="payment-info">
+                    <span>Taxa de Serviço:</span>
+                    <span>0 MZN</span>
+                </div>
+                <div class="payment-total">
+                    <span>TOTAL A PAGAR:</span>
+                    <span id="payment-total">399 MZN</span>
+                </div>
+            </div>
+            
+            <button class="confirm-btn" onclick="completePayment()">
+                <i class="fas fa-check"></i> CONFIRMAR PAGAMENTO
+            </button>
+        </div>
+    </section>
+
+    <!-- Rodapé Premium -->
+    <footer class="footer-premium">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <h2>JOBANI<span>PREMIUM</span></h2>
+                <p>Sua ponte para o emprego dos sonhos</p>
+            </div>
+            <div class="footer-contact">
+                <h3><i class="fas fa-headset"></i> SUPORTE PREMIUM</h3>
+                <p><i class="fas fa-phone"></i> +258 84 123 4567</p>
+                <p><i class="fas fa-envelope"></i> vip@jobani.co.mz</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2023 Jobani Premium - Todos direitos reservados</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
